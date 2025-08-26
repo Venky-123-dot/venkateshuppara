@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPPARA VENKATESH | ECE Student & Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f0f1a;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        
+        .galaxy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: -2;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent url('https://assets.codepen.io/1231630/stars.png') repeat top center;
+            z-index: -1;
+            animation: twinkle 200s linear infinite;
+        }
+        
+        @keyframes twinkle {
+            from { background-position: 0 0; }
+            to { background-position: -10000px 5000px; }
+        }
+        
+        .glow {
+            text-shadow: 0 0 10px rgba(100, 149, 237, 0.8);
+        }
+        
+        .profile-glow {
+            box-shadow: 0 0 20px rgba(100, 149, 237, 0.6);
+            animation: pulse 3s infinite, float 6s ease-in-out infinite;
+            transition: all 0.5s ease;
+        }
+        
+        .profile-glow:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 30px rgba(100, 149, 237, 0.9);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 20px rgba(100, 149, 237, 0.6); }
+            50% { box-shadow: 0 0 30px rgba(100, 149, 237, 0.9); }
+            100% { box-shadow: 0 0 20px rgba(100, 149, 237, 0.6); }
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #4f46e5, #10b981);
+            border-radius: 3px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #4f46e5;
+            border: 3px solid #10b981;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #4f46e5, #10b981);
+        }
+        
+        .skill-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 8px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #4f46e5, #10b981);
+            transition: width 1.5s ease;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4f46e5, #10b981);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .contact-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 10px rgba(79, 70, 229, 0.5);
+        }
+        
+        .btn-glow {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-glow:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        #resume-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        #resume-modal:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #close-resume-modal:hover {
+            text-shadow: 0 0 10px rgba(100, 149, 237, 0.8);
+            transform: scale(1.1);
+        }
+        
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.13);
+            transform: rotate(30deg);
+            transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        
+        .btn-glow:hover::after {
+            left: 100%;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(100, 149, 237, 0.8);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .animate-glow {
+            animation: glow-pulse 2s infinite alternate, fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes glow-pulse {
+            0% { text-shadow: 0 0 10px rgba(100, 149, 237, 0.8); }
+            100% { text-shadow: 0 0 20px rgba(100, 149, 237, 1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .about-card {
+            opacity: 0;
+            transform: translateY(30px);
+            box-shadow: 0 0 20px rgba(100, 149, 237, 0.3);
+            animation: float 6s ease-in-out infinite, fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        .about-card:hover {
+            box-shadow: 0 0 30px rgba(100, 149, 237, 0.6);
+        }
+
+        .animate-text .text-block {
+            display: block;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-text.visible .text-block {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-text.visible .text-block:nth-child(1) { transition-delay: 0.1s; }
+        .animate-text.visible .text-block:nth-child(2) { transition-delay: 0.3s; }
+        .animate-text.visible .text-block:nth-child(3) { transition-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <!-- Galaxy Background -->
+    <div class="galaxy-bg"></div>
+    <div class="stars"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-70 backdrop-filter backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-white text-xl font-bold glow">VENKATESH</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-white px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#about" class="nav-link text-white px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#education" class="nav-link text-white px-3 py-2 text-sm font-medium">Education</a>
+                        <a href="#experience" class="nav-link text-white px-3 py-2 text-sm font-medium">Experience</a>
+                        <a href="#skills" class="nav-link text-white px-3 py-2 text-sm font-medium">Skills</a>
+                        <a href="#projects" class="nav-link text-white px-3 py-2 text-sm font-medium">Projects</a>
+                        <a href="#contact" class="nav-link text-white px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="mobile-menu-button inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0 fade-in">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 glow">UPPARA VENKATESH</h1>
+                    <h2 class="text-xl md:text-2xl text-gray-300 mb-8">Electronics & Communication Student | Aspiring Developer</h2>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                        <button id="view-resume-btn" class="btn-glow px-6 py-3 bg-gradient-to-r from-indigo-600 to-emerald-500 text-white rounded-full font-medium hover:from-indigo-700 hover:to-emerald-600 transition-all duration-300">View Resume</button>
+                        <a href="https://github.com/Venky-123-dot" target="_blank" class="btn-glow px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white rounded-full font-medium flex items-center">
+                            <i class="fab fa-github mr-2"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/uppara-venkatesh-026921351" target="_blank" class="btn-glow px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium flex items-center">
+                            <i class="fab fa-linkedin-in mr-2"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center fade-in" style="animation-delay: 0.3s;">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full profile-glow overflow-hidden border-4 border-white">
+                            <img src="https://i.postimg.cc/t4Z2MTB2/picofme.png" alt="Uppara Venkatesh" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-5 -right-5 bg-indigo-600 rounded-full p-3 animate-bounce">
+                            <i class="fas fa-code text-white text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white text-2xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-12 text-center glow-text animate-glow">About Me</h2>
+            <div class="flex justify-center">
+                <div class="about-card w-full max-w-3xl bg-gray-900 bg-opacity-50 backdrop-filter backdrop-blur-lg p-8 rounded-2xl shadow-xl border border-indigo-500 border-opacity-30 hover:border-opacity-60 transition-all duration-500">
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6 animate-text">
+                        <span class="text-block">Motivated and detail-oriented B.Tech Electronics & Communication Engineering student (2022–2026), eager to apply technical knowledge and problem-solving skills in professional environments.</span>
+                        <span class="text-block">Passionate about innovation, embedded systems, and creating impactful solutions.</span>
+                        <span class="text-block">Seeking entry-level opportunities to contribute to organizational success while enhancing my learning and growth.</span>
+                    </p>
+                    <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4 animate-text" style="--delay: 0.6s">
+                        <div class="bg-gray-800 bg-opacity-50 p-4 rounded-lg">
+                            <div class="text-indigo-400 text-2xl mb-2">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <h3 class="text-white font-medium">Embedded Systems</h3>
+                        </div>
+                        <div class="bg-gray-800 bg-opacity-50 p-4 rounded-lg">
+                            <div class="text-emerald-400 text-2xl mb-2">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3 class="text-white font-medium">Electronics</h3>
+                        </div>
+                        <div class="bg-gray-800 bg-opacity-50 p-4 rounded-lg">
+                            <div class="text-blue-400 text-2xl mb-2">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="text-white font-medium">Development</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Education Section -->
+    <section id="education" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 text-center section-title fade-in">Education</h2>
+            <div class="relative pl-12 timeline fade-in">
+                <div class="mb-12 timeline-item relative">
+                    <div class="bg-gray-900 bg-opacity-70 p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-2">
+                            <div class="bg-indigo-600 p-2 rounded-full mr-4">
+                                <i class="fas fa-graduation-cap text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Bachelor of Electronics & Communication</h3>
+                        </div>
+                        <div class="ml-12">
+                            <p class="text-gray-300 mb-1">St. Johns College of Engineering & Technology, Yerrakota, AP, India</p>
+                            <p class="text-gray-400">2022–2026 (Pursuing)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-12 timeline-item relative">
+                    <div class="bg-gray-900 bg-opacity-70 p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-2">
+                            <div class="bg-emerald-600 p-2 rounded-full mr-4">
+                                <i class="fas fa-school text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Intermediate</h3>
+                        </div>
+                        <div class="ml-12">
+                            <p class="text-gray-300 mb-1">Vyshnavi Junior College, Yemmiganur, AP, India</p>
+                            <p class="text-gray-400">2020–2022 | 63.6%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item relative">
+                    <div class="bg-gray-900 bg-opacity-70 p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-2">
+                            <div class="bg-blue-600 p-2 rounded-full mr-4">
+                                <i class="fas fa-book text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">SSC</h3>
+                        </div>
+                        <div class="ml-12">
+                            <p class="text-gray-300 mb-1">JP High School, Yemmiganur, AP, India</p>
+                            <p class="text-gray-400">2019–2020 | 84.3%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 text-center section-title fade-in">Internship</h2>
+            <div class="flex justify-center fade-in">
+                <div class="bg-gray-900 bg-opacity-70 p-8 rounded-xl shadow-lg max-w-3xl">
+                    <div class="flex items-start mb-6">
+                        <div class="bg-gradient-to-r from-indigo-600 to-emerald-500 p-3 rounded-full mr-6">
+                            <i class="fas fa-briefcase text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-1">SkillDzire – Embedded Systems</h3>
+                            <p class="text-gray-300 mb-2">May 2025 – June 2025</p>
+                            <p class="text-gray-300 leading-relaxed">
+                                Specialized computing systems integrating hardware & software to deliver efficient, reliable, and real-time operations across domains like automotive, IoT, and consumer electronics.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-white mt-8 mb-4 section-title">Achievements & Certifications</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-gray-800 bg-opacity-50 p-4 rounded-lg flex items-start">
+                            <div class="bg-indigo-500 p-2 rounded-full mr-4">
+                                <i class="fas fa-certificate text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium">IIRS</h4>
+                                <p class="text-gray-300 text-sm">Basics of Remote Sensing and Digital Image Analysis</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 bg-opacity-50 p-4 rounded-lg flex items-start">
+                            <div class="bg-emerald-500 p-2 rounded-full mr-4">
+                                <i class="fas fa-certificate text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium">NPTEL Certified</h4>
+                                <p class="text-gray-300 text-sm">Transducers</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 bg-opacity-50 p-4 rounded-lg flex items-start">
+                            <div class="bg-blue-500 p-2 rounded-full mr-4">
+                                <i class="fas fa-certificate text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium">NPTEL Certified</h4>
+                                <p class="text-gray-300 text-sm">Environmental Economics</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 text-center section-title fade-in">Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="fade-in">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-cogs mr-3 text-indigo-400"></i> Technical Skills
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white font-medium">Embedded Systems</span>
+                                <span class="text-gray-300">85%</span>
+                            </div>
+                            <div class="skill-bar h-2 w-full rounded-full">
+                                <div class="skill-progress h-full rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white font-medium">Electronics Fundamentals</span>
+                                <span class="text-gray-300">80%</span>
+                            </div>
+                            <div class="skill-bar h-2 w-full rounded-full">
+                                <div class="skill-progress h-full rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white font-medium">C Programming</span>
+                                <span class="text-gray-300">75%</span>
+                            </div>
+                            <div class="skill-bar h-2 w-full rounded-full">
+                                <div class="skill-progress h-full rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in" style="animation-delay: 0.3s;">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fas fa-brain mr-3 text-emerald-400"></i> Professional Skills
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white font-medium">Problem Solving</span>
+                                <span class="text-gray-300">90%</span>
+                            </div>
+                            <div class="skill-bar h-2 w-full rounded-full">
+                                <div class="skill-progress h-full rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white font-medium">Analytical Thinking</span>
+                                <span class="text-gray-300">85%</span>
+                            </div>
+                            <div class="skill-bar h-2 w-full rounded-full">
+                                <div class="skill-progress h-full rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white font-medium">Team Collaboration</span>
+                                <span class="text-gray-300">80%</span>
+                            </div>
+                            <div class="skill-bar h-2 w-full rounded-full">
+                                <div class="skill-progress h-full rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 fade-in" style="animation-delay: 0.6s;">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                    <i class="fas fa-project-diagram mr-3 text-blue-400"></i> Projects
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="https://github.com/Venky-123-dot" target="_blank" class="bg-gray-900 bg-opacity-70 hover:bg-gray-800 transition-all duration-300 p-6 rounded-xl shadow-lg">
+                        <div class="text-indigo-400 text-3xl mb-4">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h4 class="text-white font-medium mb-2">Embedded System Project</h4>
+                        <p class="text-gray-300 text-sm">Explore my GitHub for embedded systems projects combining hardware and software solutions.</p>
+                    </a>
+                    <a href="https://github.com/Venky-123-dot" target="_blank" class="bg-gray-900 bg-opacity-70 hover:bg-gray-800 transition-all duration-300 p-6 rounded-xl shadow-lg">
+                        <div class="text-emerald-400 text-3xl mb-4">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4 class="text-white font-medium mb-2">Electronics Circuit Design</h4>
+                        <p class="text-gray-300 text-sm">Various circuit designs and implementations showcasing electronics fundamentals.</p>
+                    </a>
+                    <a href="https://github.com/Venky-123-dot" target="_blank" class="bg-gray-900 bg-opacity-70 hover:bg-gray-800 transition-all duration-300 p-6 rounded-xl shadow-lg">
+                        <div class="text-blue-400 text-3xl mb-4">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4 class="text-white font-medium mb-2">Software Development</h4>
+                        <p class="text-gray-300 text-sm">Programming projects demonstrating problem-solving and coding skills.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Future Projects Section -->
+    <section id="projects" class="py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 text-center section-title fade-in">Future Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gray-900 bg-opacity-70 p-6 rounded-xl shadow-lg fade-in">
+                    <div class="text-indigo-400 text-3xl mb-4">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 class="text-white font-medium mb-2">Coming Soon</h4>
+                    <p class="text-gray-300 text-sm">Exciting projects in development - check back later!</p>
+                </div>
+                <div class="bg-gray-900 bg-opacity-70 p-6 rounded-xl shadow-lg fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-emerald-400 text-3xl mb-4">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h4 class="text-white font-medium mb-2">Embedded Systems</h4>
+                    <p class="text-gray-300 text-sm">Future embedded projects will appear here automatically.</p>
+                </div>
+                <div class="bg-gray-900 bg-opacity-70 p-6 rounded-xl shadow-lg fade-in" style="animation-delay: 0.4s;">
+                    <div class="text-blue-400 text-3xl mb-4">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 class="text-white font-medium mb-2">Software Development</h4>
+                    <p class="text-gray-300 text-sm">Future coding projects will be displayed here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 text-center section-title fade-in">Get In Touch</h2>
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2 fade-in">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-white mb-2">Your Name</label>
+                            <input type="text" id="name" class="contact-input w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none" placeholder="Enter your name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-white mb-2">Your Email</label>
+                            <input type="email" id="email" class="contact-input w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-white mb-2">Subject</label>
+                            <input type="text" id="subject" class="contact-input w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none" placeholder="Enter subject">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-white mb-2">Your Message</label>
+                            <textarea id="message" rows="5" class="contact-input w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 focus:outline-none" placeholder="Enter your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn-glow w-full px-6 py-3 bg-gradient-to-r from-indigo-600 to-emerald-500 text-white rounded-lg font-medium hover:from-indigo-700 hover:to-emerald-600 transition-all duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                <div class="lg:w-1/2 fade-in" style="animation-delay: 0.3s;">
+                    <div class="bg-gray-900 bg-opacity-70 p-8 rounded-xl shadow-lg h-full">
+                        <h3 class="text-xl font-bold text-white mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-indigo-600 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium">Email</h4>
+                                    <p class="text-gray-300">venkatesh@example.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-emerald-600 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium">Phone</h4>
+                                    <p class="text-gray-300">+91 9876543210</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-600 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium">Location</h4>
+                                    <p class="text-gray-300">Yemmiganur, Andhra Pradesh, India</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="text-white font-medium mb-4">Connect with me</h4>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/Venky-123-dot" target="_blank" class="bg-gray-800 hover:bg-gray-700 transition-all duration-300 w-12 h-12 rounded-full flex items-center justify-center">
+                                    <i class="fab fa-github text-white text-xl"></i>
+                                </a>
+                                <a href="https://www.linkedin.com/in/uppara-venkatesh-026921351" target="_blank" class="bg-blue-600 hover:bg-blue-700 transition-all duration-300 w-12 h-12 rounded-full flex items-center justify-center">
+                                    <i class="fab fa-linkedin-in text-white text-xl"></i>
+                                </a>
+                                <a href="#" class="bg-gradient-to-r from-purple-600 via-pink-600 to-red-500 hover:from-purple-700 hover:via-pink-700 hover:to-red-600 transition-all duration-300 w-12 h-12 rounded-full flex items-center justify-center">
+                                    <i class="fab fa-instagram text-white text-xl"></i>
+                                </a>
+                                <a href="#" class="bg-blue-400 hover:bg-blue-500 transition-all duration-300 w-12 h-12 rounded-full flex items-center justify-center">
+                                    <i class="fab fa-twitter text-white text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <a href="#contact" class="btn-glow inline-flex items-center px-6 py-3 bg-gradient-to-r from-indigo-600 to-emerald-500 text-white rounded-lg font-medium">
+                                <i class="fas fa-download mr-2"></i> Download Resume
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Resume Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-80 backdrop-blur-lg">
+        <div class="relative max-w-6xl w-full p-4">
+            <button id="close-resume-modal" class="absolute -top-12 right-0 text-white text-4xl hover:text-indigo-300 transition-colors duration-300">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="bg-gray-900 bg-opacity-70 rounded-xl overflow-hidden shadow-2xl">
+                <img src="https://i.postimg.cc/v8p5Pz6x/My-resume.png" alt="Resume" class="w-full h-auto max-h-[90vh] object-contain">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-black bg-opacity-70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-300">© 2023 Uppara Venkatesh. All rights reserved.</p>
+            <p class="text-gray-500 text-sm mt-2">Designed with <i class="fas fa-heart text-red-500"></i> by Venkatesh</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Resume Modal
+        const resumeModal = document.getElementById('resume-modal');
+        const viewResumeBtn = document.getElementById('view-resume-btn');
+        const closeResumeModal = document.getElementById('close-resume-modal');
+
+        viewResumeBtn.addEventListener('click', () => {
+            resumeModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            gsap.from(resumeModal, { 
+                duration: 0.3, 
+                opacity: 0,
+                ease: "power2.out"
+            });
+        });
+
+        closeResumeModal.addEventListener('click', () => {
+            resumeModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside content
+        resumeModal.addEventListener('click', (e) => {
+            if (e.target === resumeModal) {
+                resumeModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector('.mobile-menu-button');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Scroll animation
+        const animateElements = document.querySelectorAll('.animate-text');
+        
+        const animateObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(element => {
+            animateObserver.observe(element);
+        });
+
+        // Animate about section with GSAP
+        gsap.from(".about-card", {
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top 70%",
+                toggleActions: "play none none none"
+            },
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: "power3.out"
+        });
+
+        gsap.from(".glow-text", {
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top 80%",
+                toggleActions: "play none none none"
+            },
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            ease: "back.out(1.7)"
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // GSAP animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        gsap.from(".hero-content", {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: "power3.out"
+        });
+        
+        gsap.utils.toArray(".timeline-item").forEach((item, i) => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 0.8,
+                x: -50,
+                opacity: 0,
+                ease: "power2.out",
+                delay: i * 0.1
+            });
+        });
+
+        // Animate all section titles
+        gsap.utils.toArray(".section-title").forEach(title => {
+            gsap.from(title, {
+                scrollTrigger: {
+                    trigger: title,
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 0.8,
+                y: 30,
+                opacity: 0,
+                ease: "back.out(1.7)"
+            });
+        });
+
+        // Stagger animation for skills
+        gsap.utils.toArray(".skill-bar").forEach((bar, i) => {
+            gsap.from(bar.querySelector(".skill-progress"), {
+                scrollTrigger: {
+                    trigger: bar,
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                duration: 1.5,
+                width: 0,
+                ease: "power3.out",
+                delay: i * 0.1
+            });
+        });
+        
+        // Animate skill bars on scroll
+        const skillBars = document.querySelectorAll('.skill-progress');
+        
+        skillBars.forEach(bar => {
+            ScrollTrigger.create({
+                trigger: bar,
+                start: "top 80%",
+                onEnter: () => {
+                    const width = bar.style.width;
+                    bar.style.width = '0';
+                    gsap.to(bar, {
+                        width: width,
+                        duration: 1.5,
+                        ease: "power3.out"
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
